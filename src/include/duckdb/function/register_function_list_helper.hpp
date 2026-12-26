@@ -40,16 +40,26 @@ static bool IsWholeNameAt(const string &text, const string &name, idx_t pos) {
 	       (end == text.size() || !IsIdentifierCharacter(text[end]));
 }
 
-//! Replaces every whole-name occurrence of `name` in `text` by `replacement`, comparing case-insensitively
+//! Whether the first non-whitespace character in `text` at or after `pos` is an opening parenthesis
+static bool IsFollowedByParenthesis(const string &text, idx_t pos) {
+	while (pos < text.size() && StringUtil::CharacterIsSpace(text[pos])) {
+		pos++;
+	}
+	return pos < text.size() && text[pos] == '(';
+}
+
+//! Replaces every call of the function `name` in `text` by a call of `replacement`, comparing case-insensitively
+//! Only whole names followed by an opening parenthesis are replaced, so the name is left unchanged in string literals
 //! Returns whether anything was replaced
-static bool ReplaceWholeName(string &text, const string &name, const string &replacement) {
+static bool ReplaceFunctionCall(string &text, const string &name, const string &replacement) {
 	auto lower_name = StringUtil::Lower(name);
 	auto lower_text = StringUtil::Lower(text);
 	string result;
 	idx_t copied = 0;
 	bool replaced = false;
 	for (auto pos = lower_text.find(lower_name); pos != string::npos; pos = lower_text.find(lower_name, pos + 1)) {
-		if (pos < copied || !IsWholeNameAt(lower_text, lower_name, pos)) {
+		if (pos < copied || !IsWholeNameAt(lower_text, lower_name, pos) ||
+		    !IsFollowedByParenthesis(lower_text, pos + lower_name.size())) {
 			continue;
 		}
 		result += text.substr(copied, pos - copied) + replacement;
@@ -79,11 +89,11 @@ static vector<string> GetExamplesForFunctionAlias(const Identifier &function_nam
 			filtered_examples.emplace_back(std::move(example));
 		}
 	}
-	// fallback 1: create fitting examples by replacing the canonical name by function_name
+	// fallback 1: create fitting examples by replacing calls of the canonical name by calls of function_name
 	if (filtered_examples.empty() && !alias_of.empty() && !alias_of_is_operator && !is_operator) {
 		for (string &example : all_examples) {
 			string alias_example = example;
-			if (ReplaceWholeName(alias_example, alias_of_str, function_name_str)) {
+			if (ReplaceFunctionCall(alias_example, alias_of_str, function_name_str)) {
 				filtered_examples.emplace_back(std::move(alias_example));
 			}
 		}
