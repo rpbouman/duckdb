@@ -19,7 +19,7 @@ struct RegrAvgxFun {
 	static constexpr const char *Name = "regr_avgx";
 	static constexpr const char *Parameters = "y,x";
 	static constexpr const char *Description = "Returns the average of the independent variable for non-NULL pairs in a group, where x is the independent variable and y is the dependent variable.";
-	static constexpr const char *Example = "";
+	static constexpr const char *Example = "regr_avgx(y, x) FROM (VALUES (1, 2), (2, NULL), (3, 7)) t(x, y)";
 	static constexpr const char *Categories = "";
 
 	static AggregateFunction GetFunction();
@@ -29,7 +29,7 @@ struct RegrAvgyFun {
 	static constexpr const char *Name = "regr_avgy";
 	static constexpr const char *Parameters = "y,x";
 	static constexpr const char *Description = "Returns the average of the dependent variable for non-NULL pairs in a group, where x is the independent variable and y is the dependent variable.";
-	static constexpr const char *Example = "";
+	static constexpr const char *Example = "regr_avgy(y, x) FROM (VALUES (1, 2), (2, NULL), (3, 7)) t(x, y)";
 	static constexpr const char *Categories = "";
 
 	static AggregateFunction GetFunction();
@@ -59,7 +59,7 @@ struct RegrR2Fun {
 	static constexpr const char *Name = "regr_r2";
 	static constexpr const char *Parameters = "y,x";
 	static constexpr const char *Description = "Returns the coefficient of determination for non-NULL pairs in a group.";
-	static constexpr const char *Example = "";
+	static constexpr const char *Example = "regr_r2(y, x) FROM (VALUES (1, 2), (2, 4), (3, 7)) t(x, y)";
 	static constexpr const char *Categories = "";
 
 	static AggregateFunction GetFunction();
@@ -78,7 +78,7 @@ struct RegrSlopeFun {
 struct RegrSXXFun {
 	static constexpr const char *Name = "regr_sxx";
 	static constexpr const char *Parameters = "y,x";
-	static constexpr const char *Description = "";
+	static constexpr const char *Description = "Returns the sum of squares of the independent variable for non-NULL pairs in a group, where x is the independent variable and y is the dependent variable.";
 	static constexpr const char *Example = "REGR_COUNT(y, x) * VAR_POP(x)";
 	static constexpr const char *Categories = "";
 
@@ -98,7 +98,7 @@ struct RegrSXYFun {
 struct RegrSYYFun {
 	static constexpr const char *Name = "regr_syy";
 	static constexpr const char *Parameters = "y,x";
-	static constexpr const char *Description = "";
+	static constexpr const char *Description = "Returns the sum of squares of the dependent variable for non-NULL pairs in a group, where x is the independent variable and y is the dependent variable.";
 	static constexpr const char *Example = "REGR_COUNT(y, x) * VAR_POP(y)";
 	static constexpr const char *Categories = "";
 

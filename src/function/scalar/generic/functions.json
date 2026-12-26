@@ -9,7 +9,7 @@
     {
         "name": "getvariable",
         "parameters": "variable_name",
-        "description": "",
+        "description": "Returns the value of the variable `variable_name`, set with `SET VARIABLE`, or NULL if the variable is not set.",
         "example": "",
         "type": "scalar_function",
         "struct": "GetVariableFun"
