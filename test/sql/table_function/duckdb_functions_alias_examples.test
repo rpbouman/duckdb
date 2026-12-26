@@ -21,3 +21,19 @@ WHERE NOT json_extract(parse_tree, '$.error')::BOOLEAN
   AND NOT list_contains(regexp_extract_all(parse_tree, '"function_name":"([^"]*)"', 1), lower(function_name))
 ORDER BY ALL;
 ----
+
+# The exact examples of a few alias rows: an operator alias, a name that is a prefix of the aliased name,
+# an example with several calls, and an example with text around the call
+query II
+SELECT DISTINCT function_name, unnest(examples) AS example
+FROM duckdb_functions()
+WHERE function_name IN ('<@', 'len', 'ord', 'pow', 'rank_dense')
+ORDER BY ALL;
+----
+<@	[2, 3] <@ [1, 2, 3]
+len	len('Hello🦆')
+len	len(42::TINYINT::BIT)
+len	len([1,2,3])
+ord	[ord('âbcd'), ord('â'), ord(''), ord(NULL)]
+pow	pow(2, 3)
+rank_dense	rank_dense() OVER (PARTITION BY event ORDER BY points)
