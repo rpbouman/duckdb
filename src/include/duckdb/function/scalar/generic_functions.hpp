@@ -90,7 +90,7 @@ struct InvokeFun {
 	static constexpr const char *Name = "invoke";
 	static constexpr const char *Parameters = "lambda,arg1,...";
 	static constexpr const char *Description = "Invokes a lambda function with the given arguments";
-	static constexpr const char *Example = "invoke(x -> x + 1, 5)";
+	static constexpr const char *Example = "invoke(lambda x: x + 1, 5)";
 	static constexpr const char *Categories = "";
 
 	static ScalarFunction GetFunction();

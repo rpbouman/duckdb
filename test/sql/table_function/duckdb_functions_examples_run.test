@@ -1,13 +1,96 @@
 # name: test/sql/table_function/duckdb_functions_examples_run.test
-# description: Runs the examples in duckdb_functions() of functions whose examples parse but can be rejected when they run
+# description: Runs each corrected example in duckdb_functions() that parses but can be rejected when it runs
 # group: [table_function]
 
-foreach fn st_geomfromwkb st_geogfromwkb st_astext create_sort_key
+# Each example is read from duckdb_functions() by function name and its position among the distinct examples
+# of that function, so the test follows later changes to the example text
 
 statement ok
-SET VARIABLE example = (SELECT 'SELECT ' || examples[1] FROM duckdb_functions() WHERE function_name = '{fn}' LIMIT 1);
+SET VARIABLE example = (SELECT 'SELECT ' || example FROM (SELECT DISTINCT unnest(examples) AS example FROM duckdb_functions() WHERE function_name = 'variant_extract') ORDER BY example LIMIT 1 OFFSET 0);
 
 statement ok
 FROM query(getvariable('example'));
 
-endloop
+statement ok
+SET VARIABLE example = (SELECT 'SELECT ' || example FROM (SELECT DISTINCT unnest(examples) AS example FROM duckdb_functions() WHERE function_name = 'variant_extract') ORDER BY example LIMIT 1 OFFSET 1);
+
+statement ok
+FROM query(getvariable('example'));
+
+statement ok
+SET VARIABLE example = (SELECT 'SELECT ' || example FROM (SELECT DISTINCT unnest(examples) AS example FROM duckdb_functions() WHERE function_name = 'variant_extract_string') ORDER BY example LIMIT 1 OFFSET 0);
+
+statement ok
+FROM query(getvariable('example'));
+
+statement ok
+SET VARIABLE example = (SELECT 'SELECT ' || example FROM (SELECT DISTINCT unnest(examples) AS example FROM duckdb_functions() WHERE function_name = 'variant_extract_string') ORDER BY example LIMIT 1 OFFSET 1);
+
+statement ok
+FROM query(getvariable('example'));
+
+statement ok
+SET VARIABLE example = (SELECT 'SELECT ' || example FROM (SELECT DISTINCT unnest(examples) AS example FROM duckdb_functions() WHERE function_name = 'variant_normalize') ORDER BY example LIMIT 1 OFFSET 0);
+
+statement ok
+FROM query(getvariable('example'));
+
+statement ok
+SET VARIABLE example = (SELECT 'SELECT ' || example FROM (SELECT DISTINCT unnest(examples) AS example FROM duckdb_functions() WHERE function_name = 'variant_typeof') ORDER BY example LIMIT 1 OFFSET 0);
+
+statement ok
+FROM query(getvariable('example'));
+
+statement ok
+SET VARIABLE example = (SELECT 'SELECT ' || example FROM (SELECT DISTINCT unnest(examples) AS example FROM duckdb_functions() WHERE function_name = 'switch') ORDER BY example LIMIT 1 OFFSET 0);
+
+statement ok
+FROM query(getvariable('example'));
+
+statement ok
+SET VARIABLE example = (SELECT 'SELECT ' || example FROM (SELECT DISTINCT unnest(examples) AS example FROM duckdb_functions() WHERE function_name = 'arg_min_nulls_last') ORDER BY example LIMIT 1 OFFSET 0);
+
+statement ok
+FROM query(getvariable('example'));
+
+statement ok
+SET VARIABLE example = (SELECT 'SELECT ' || example FROM (SELECT DISTINCT unnest(examples) AS example FROM duckdb_functions() WHERE function_name = 'arg_max_nulls_last') ORDER BY example LIMIT 1 OFFSET 0);
+
+statement ok
+FROM query(getvariable('example'));
+
+statement ok
+SET VARIABLE example = (SELECT 'SELECT ' || example FROM (SELECT DISTINCT unnest(examples) AS example FROM duckdb_functions() WHERE function_name = 'st_geomfromwkb') ORDER BY example LIMIT 1 OFFSET 0);
+
+statement ok
+FROM query(getvariable('example'));
+
+statement ok
+SET VARIABLE example = (SELECT 'SELECT ' || example FROM (SELECT DISTINCT unnest(examples) AS example FROM duckdb_functions() WHERE function_name = 'st_geogfromwkb') ORDER BY example LIMIT 1 OFFSET 0);
+
+statement ok
+FROM query(getvariable('example'));
+
+statement ok
+SET VARIABLE example = (SELECT 'SELECT ' || example FROM (SELECT DISTINCT unnest(examples) AS example FROM duckdb_functions() WHERE function_name = 'st_astext') ORDER BY example LIMIT 1 OFFSET 0);
+
+statement ok
+FROM query(getvariable('example'));
+
+statement ok
+SET VARIABLE example = (SELECT 'SELECT ' || example FROM (SELECT DISTINCT unnest(examples) AS example FROM duckdb_functions() WHERE function_name = 'st_aswkb') ORDER BY example LIMIT 1 OFFSET 0);
+
+statement ok
+FROM query(getvariable('example'));
+
+statement ok
+SET VARIABLE example = (SELECT 'SELECT ' || example FROM (SELECT DISTINCT unnest(examples) AS example FROM duckdb_functions() WHERE function_name = 'create_sort_key') ORDER BY example LIMIT 1 OFFSET 0);
+
+statement ok
+FROM query(getvariable('example'));
+
+statement ok
+SET VARIABLE example = (SELECT 'SELECT ' || example FROM (SELECT DISTINCT unnest(examples) AS example FROM duckdb_functions() WHERE function_name = 'invoke') ORDER BY example LIMIT 1 OFFSET 0);
+
+statement ok
+FROM query(getvariable('example'));
