@@ -19,7 +19,7 @@ struct CountStarFun {
 	static constexpr const char *Name = "count_star";
 	static constexpr const char *Parameters = "";
 	static constexpr const char *Description = "Returns the number of rows in a group, including rows with NULL values. Same as `count(*)`.";
-	static constexpr const char *Example = "count_star() FROM (VALUES (1), (NULL), (3)) t(x)";
+	static constexpr const char *Example = "count_star()";
 	static constexpr const char *Categories = "";
 
 	static AggregateFunction GetFunction();
@@ -65,7 +65,7 @@ struct AnyValueFun {
 	static constexpr const char *Name = "any_value";
 	static constexpr const char *Parameters = "arg";
 	static constexpr const char *Description = "Returns the first non-NULL value from arg. This function is affected by ordering.";
-	static constexpr const char *Example = "any_value(x) FROM (VALUES (NULL), (2), (3)) t(x)";
+	static constexpr const char *Example = "any_value(arg)";
 	static constexpr const char *Categories = "";
 
 	static AggregateFunctionSet GetFunctions();

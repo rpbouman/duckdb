@@ -3,7 +3,7 @@
         "name": "regr_avgx",
         "parameters": "y,x",
         "description": "Returns the average of the independent variable for non-NULL pairs in a group, where x is the independent variable and y is the dependent variable.",
-        "example": "regr_avgx(y, x) FROM (VALUES (1, 2), (2, NULL), (3, 7)) t(x, y)",
+        "example": "regr_avgx(y, x)",
         "type": "aggregate_function",
         "struct": "RegrAvgxFun"
     },
@@ -11,7 +11,7 @@
         "name": "regr_avgy",
         "parameters": "y,x",
         "description": "Returns the average of the dependent variable for non-NULL pairs in a group, where x is the independent variable and y is the dependent variable.",
-        "example": "regr_avgy(y, x) FROM (VALUES (1, 2), (2, NULL), (3, 7)) t(x, y)",
+        "example": "regr_avgy(y, x)",
         "type": "aggregate_function",
         "struct": "RegrAvgyFun"
     },
@@ -35,7 +35,7 @@
         "name": "regr_r2",
         "parameters": "y,x",
         "description": "Returns the coefficient of determination for non-NULL pairs in a group.",
-        "example": "regr_r2(y, x) FROM (VALUES (1, 2), (2, 4), (3, 7)) t(x, y)",
+        "example": "regr_r2(y, x)",
         "type": "aggregate_function",
         "struct": "RegrR2Fun"
     },

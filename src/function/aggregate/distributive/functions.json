@@ -3,7 +3,7 @@
         "name": "count_star",
         "parameters": "",
         "description": "Returns the number of rows in a group, including rows with NULL values. Same as `count(*)`.",
-        "example": "count_star() FROM (VALUES (1), (NULL), (3)) t(x)",
+        "example": "count_star()",
         "type": "aggregate_function"
     },
     {
@@ -32,7 +32,7 @@
         "name": "any_value",
         "parameters": "arg",
         "description": "Returns the first non-NULL value from arg. This function is affected by ordering.",
-        "example": "any_value(x) FROM (VALUES (NULL), (2), (3)) t(x)",
+        "example": "any_value(arg)",
         "type": "aggregate_function_set"
     },
     {
